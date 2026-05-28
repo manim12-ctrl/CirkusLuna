@@ -1,0 +1,60 @@
+﻿@page
+@model CirkusLuna.Pages.Customers.IndexModel
+
+<h1>Customers</h1>
+
+
+
+<h3>Add Customer</h3>
+
+<form method="post">
+
+    <input asp-for="NewCustomer.Name"
+           placeholder="Name" />
+
+    <input asp-for="NewCustomer.Email"
+           placeholder="Email" />
+
+    <input asp-for="NewCustomer.PhoneNumber"
+           placeholder="Phone" />
+
+    <button type="submit">
+        Add Customer
+    </button>
+
+</form>
+
+<br />
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Delete</th>
+    </tr>
+
+    @foreach (var customer in Model.Customers)
+    {
+        <tr>
+            <td>@customer.Name</td>
+            <td>@customer.Email</td>
+            <td>@customer.PhoneNumber</td>
+
+
+            <td>
+                <form method="post" asp-page-handler="Delete">
+
+                    <input type="hidden"
+                           name="id"
+                           value="@customer.Id" />
+
+                    <button type="submit">
+                        Delete
+                    </button>
+
+                </form>
+            </td>
+        </tr>
+    }
+</table>

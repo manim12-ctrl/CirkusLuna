@@ -1,0 +1,25 @@
+﻿@page
+@model CirkusLuna.Pages.Reservations.IndexModel
+
+<h1>Reservations</h1>
+
+<table border="1">
+    <tr>
+        <th>Customer</th>
+        <th>City</th>
+        <th>Date</th>
+        <th>Tickets</th>
+        <th>Billet Type</th>
+    </tr>
+
+    @foreach (var reservation in Model.Reservations)
+    {
+        <tr>
+            <td>@reservation.Customer.Name</td>
+            <td>@reservation.Show.City</td>
+            <td>@reservation.Show.Date.ToShortDateString()</td>
+            <td>@reservation.NumberOfTickets</td>
+            <td>@reservation.BilletType</td>
+        </tr>
+    }
+</table>

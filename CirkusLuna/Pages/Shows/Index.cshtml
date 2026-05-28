@@ -1,0 +1,33 @@
+﻿@page
+@model CirkusLuna.Pages.Shows.IndexModel
+
+<h1>Shows</h1>
+
+<form method="get">
+
+    <input type="text"
+           name="searchCity"
+           placeholder="Search city" />
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<br />
+
+<table border="1">
+    <tr>
+        <th>City</th>
+        <th>Date</th>
+    </tr>
+
+    @foreach (var show in Model.Shows)
+    {
+        <tr>
+            <td>@show.City</td>
+            <td>@show.Date.ToShortDateString()</td> 
+        </tr>
+    }
+</table>
